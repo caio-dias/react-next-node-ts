@@ -1,6 +1,6 @@
 // arquivo principal, precisa se chamar page.tsx
 
-// para usar um componente como client side, precisa usar o "use client, na primeira linha"
+// para usar um componente como client side, precisa usar o "use client, na primeira linha".
 // o next recomenda separar muito bem os componentes, deixando os server sides separados do client sides  
 
 "use client"
