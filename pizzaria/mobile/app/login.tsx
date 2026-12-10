@@ -1,21 +1,44 @@
 import { Button } from "@/components/Button"
 import { Input } from "@/components/Input"
 import { colors, fontSize, spacing } from "@/constants/Theme"
+import { useAuth } from "@/contexts/AuthContext"
+import { useState } from "react"
 import {
+  Alert,
   KeyboardAvoidingView,
-  Platform,
   ScrollView,
   StyleSheet,
   Text,
-  View,
+  View
 } from "react-native"
 
 // pagina inicial da app
 export default function Login() {
+  const [email, setEmail] = useState("")
+  const [password, setPassword] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
+  const { signIn } = useAuth()
+
+  async function handleLogin() {
+    if(!email.trim() || !password.trim()) {
+      Alert.alert('Preencha todos os campos!')
+      return
+    }
+    try {
+      setIsLoading(true)
+      await signIn(email, password)
+    } catch (error) {
+      console.log(error)
+      Alert.alert('Erro ao fazer o login!')
+    } finally {
+      setIsLoading(false)
+    }
+  }
+
   return(
     // manipula tela qdo abre o teclado
     <KeyboardAvoidingView
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
+      behavior={"padding"}
       style={styles.container}
     >
       {/* tudo que está aqui dentro é scrolavel */}
@@ -36,6 +59,9 @@ export default function Login() {
             label="Email"
             placeholder="Digite o seu email"
             placeholderTextColor={colors.gray}
+            value={email}
+            onChangeText={setEmail}
+            keyboardType="email-address"
           />
 
           <Input
@@ -43,10 +69,14 @@ export default function Login() {
             placeholder="Digite a sua senha"
             placeholderTextColor={colors.gray}
             secureTextEntry={true}
+            value={password}
+            onChangeText={setPassword}
           />
 
           <Button
             title="Acessar"
+            loading={isLoading}
+            onPress={handleLogin}
           />
         </View>
       </ScrollView>
