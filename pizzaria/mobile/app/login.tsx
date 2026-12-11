@@ -2,6 +2,7 @@ import { Button } from "@/components/Button"
 import { Input } from "@/components/Input"
 import { colors, fontSize, spacing } from "@/constants/Theme"
 import { useAuth } from "@/contexts/AuthContext"
+import { useRouter } from "expo-router"
 import { useState } from "react"
 import {
   Alert,
@@ -18,7 +19,8 @@ export default function Login() {
   const [password, setPassword] = useState("")
   const [isLoading, setIsLoading] = useState(false)
   const { signIn } = useAuth()
-
+  const router = useRouter()
+  
   async function handleLogin() {
     if(!email.trim() || !password.trim()) {
       Alert.alert('Preencha todos os campos!')
@@ -27,6 +29,7 @@ export default function Login() {
     try {
       setIsLoading(true)
       await signIn(email, password)
+      router.replace("/(authenticated)/dashboard")
     } catch (error) {
       console.log(error)
       Alert.alert('Erro ao fazer o login!')
