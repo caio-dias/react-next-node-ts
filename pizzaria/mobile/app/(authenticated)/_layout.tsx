@@ -39,6 +39,13 @@ export default function AuthenticatedLayout() {
         name="order"
         options={{ headerShown: false }}
       />
+      <Stack.Screen
+        name="finishOrder"
+        options={{ 
+          headerShown: true,
+          headerTitle: "Finalizar pedido",
+        }}
+      />
     </Stack>
   )
 }

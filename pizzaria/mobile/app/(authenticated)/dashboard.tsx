@@ -33,7 +33,6 @@ export default function Dashboard() {
 
   async function handleOpenTable() {
     const table = parseInt(tableNumber)
-    console.log(table, typeof table)
     if (!tableNumber) Alert.alert('Digite o numero da mesa!')
     if (isNaN(table) || table <= 0) Alert.alert('Digite um numero valido, para a mesa!')
 
